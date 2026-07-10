@@ -19,8 +19,8 @@ dockermgr update claude
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/claude/claude/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/claude/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/claude/claude/latest/rootfs"
+mkdir -p "/srv/$USER/docker/claude/rootfs"
 git clone "https://github.com/dockermgr/claude" "$HOME/.local/share/CasjaysDev/dockermgr/claude"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/claude/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=claude
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/claude/claude/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/claude/claude/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/claude/claude/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/claude/claude/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
